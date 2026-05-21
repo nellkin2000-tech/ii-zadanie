@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Учебные задания | Анализ ИИ и Base44</title>
+  <meta name="description" content="Одностраничный сайт с анализом ИИ-ответов по двум промтам и описанием no-code приложения Language Trainer." />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: rgba(255,255,255,0.78);
+      --surface-strong: #ffffff;
+      --text: #18212f;
+      --muted: #576273;
+      --line: rgba(24,33,47,0.08);
+      --accent: #2f5cff;
+      --accent-soft: rgba(47,92,255,0.10);
+      --shadow: 0 12px 40px rgba(24,33,47,0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(47,92,255,0.10), transparent 28%),
+        radial-gradient(circle at right 20%, rgba(116,179,255,0.12), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(245,247,251,0.72);
+      border-bottom: 1px solid rgba(24,33,47,0.05);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 24px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    header.hero {
+      padding: 72px 0 28px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .hero-card, .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .hero-card {
+      padding: 44px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(38px, 6vw, 68px);
+      max-width: 12ch;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 20px 0 0;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border: 1px solid transparent;
+    }
+    .button:hover {
+      transform: translateY(-1px);
+    }
+    .button.primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(47,92,255,0.22);
+    }
+    .button.secondary {
+      background: rgba(255,255,255,0.7);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .hero-side {
+      display: grid;
+      gap: 18px;
+    }
+    .stat {
+      padding: 26px;
+      min-height: 162px;
+    }
+    .stat .num {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+    .stat p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    main {
+      padding-bottom: 64px;
+    }
+    section {
+      padding: 24px 0;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 72ch;
+      margin: 10px 0 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .card {
+      padding: 30px;
+    }
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 0;
+    }
+    .pill {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(24,33,47,0.05);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .text-block p {
+      margin: 0 0 14px;
+    }
+    .text-block p:last-child {
+      margin-bottom: 0;
+    }
+    .subcards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+    .subcard {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(24,33,47,0.05);
+    }
+    .subcard h4 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .subcard p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+    .label {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .quote {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--accent);
+      background: rgba(47,92,255,0.06);
+      border-radius: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .links a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(47,92,255,0.08);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+    .highlight {
+      border: 1px solid rgba(47,92,255,0.16);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84), rgba(47,92,255,0.05));
+    }
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .checkitem {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+    }
+    .checkitem b {
+      color: var(--text);
+    }
+    footer {
+      padding: 28px 0 60px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .grid-2, .subcards {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 32px;
+      }
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 640px) {
+      .container {
+        width: min(var(--max), calc(100% - 24px));
+      }
+      .hero-card, .card, .subcard, .stat {
+        padding: 22px;
+      }
+      .lead {
+        font-size: 16px;
+      }
+      h1 {
+        max-width: 10ch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <div class="brand">Учебные задания</div>
+        <div class="nav-links">
+          <a href="#about">О проекте</a>
+          <a href="#task1">Задание 1</a>
+          <a href="#task2">Задание 2</a>
+          <a href="#summary">Итоги</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <span class="eyebrow">Анализ ИИ + no-code разработка</span>
+        <h1>Учебные задания для цифровой образовательной практики</h1>
+        <p class="lead">На этой странице собраны результаты двух заданий. В первом я сравнивала ответы ИИ-систем на основе одного и того же промта, а во втором проектировала и собрала веб-приложение Language Trainer в Base44.</p>
+        <div class="actions">
+          <a class="button primary" href="#task1">Смотреть задание 1</a>
+          <a class="button secondary" href="#task2">Смотреть задание 2</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="card stat">
+          <div class="num">2</div>
+          <p>задания: аналитическое сравнение ИИ-ответов и разработка no-code приложения.</p>
+        </div>
+        <div class="card stat">
+          <div class="num">3</div>
+          <p>ключевые линии работы: структура, методическая пригодность, практическая реализация.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>О проекте</h2>
+          <p>Эта страница показывает мой подход к работе с цифровыми и образовательными задачами. Я не только использую ИИ-инструменты для получения результата, но и оцениваю качество их работы, сопоставляю структуру и содержание ответов, а затем перевожу идеи в понятные и применимые решения.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card text-block">
+            <h3>Подход</h3>
+            <p>В центре этой работы находятся два разных формата деятельности: аналитическое сравнение генераций и проектирование собственного цифрового продукта. Такое сочетание позволяет увидеть не только итог, но и логику принятия решений.</p>
+            <p>Для меня важно оценивать результат не по формальному наличию ответа, а по тому, насколько он соответствует задаче, выдерживает структуру и может быть использован в реальном образовательном контексте.</p>
+            <div class="pill-row">
+              <span class="pill">аналитика</span>
+              <span class="pill">педагогический дизайн</span>
+              <span class="pill">no-code</span>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Что здесь показано</h3>
+            <div class="checklist">
+              <div class="checkitem"><span>01</span><div><b>Сравнение ИИ-ответов</b> по двум промтам с анализом структуры, содержания и пригодности результата.</div></div>
+              <div class="checkitem"><span>02</span><div><b>Разработка веб-приложения</b> Language Trainer как примера перехода от идеи к цифровому решению.</div></div>
+              <div class="checkitem"><span>03</span><div><b>Рефлексия по качеству</b> результата, а не только фиксация выполненной задачи.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="task1">
+      <div class="container">
+        <div class="section-head">
+          <h2>Задание 1</h2>
+          <p>В этом задании я сравнивала ответы разных ИИ-систем на основе одного и того же промта, чтобы оценить точность следования требованиям, полноту содержания и пригодность результата для практического использования. Анализ проводился на двух примерах: аналитическом конспекте по теме BGP и задании по математике в формате ОГЭ.</p>
+        </div>
+
+        <div class="subcards">
+          <article class="subcard">
+            <span class="label">Часть 1</span>
+            <h4>Аналитический конспект по BGP</h4>
+            <p>В первой части я сравнивала, как Qwen и Perplexity справляются с задачей создания структурированного аналитического конспекта по теме BGP. Обе модели раскрывают один и тот же содержательный блок, но делают это по-разному: Qwen дает более ровный академический текст, а Perplexity точнее соблюдает заданную структуру с явными разделами, аннотацией, списком понятий и итоговыми выводами.</p>
+            <p>Различие проявилось и в способе отбора содержания. Qwen концентрируется на теоретическом ядре темы, тогда как Perplexity делает ответ более развернутым, добавляет технические детали и практический сценарий применения, из-за чего результат выглядит более формализованным и дидактически оформленным.</p>
+            <div class="quote">Вывод: Qwen оказался сильнее как чистый академический текст, а Perplexity как ответ, более точно следующий спецификации промта.</div>
+            <div class="links">
+              <a href="https://chat.qwen.ai/s/17bcf519-6da5-401a-b995-0ceac598bf65?fev=0.2.56" target="_blank" rel="noopener noreferrer">Открыть ответ Qwen</a>
+              <a href="https://www.perplexity.ai/search/b8e4f7e2-15ed-41b9-9782-f5e23de053d7" target="_blank" rel="noopener noreferrer">Открыть ответ Perplexity</a>
+            </div>
+          </article>
+
+          <article class="subcard">
+            <span class="label">Часть 2</span>
+            <h4>Задание в формате ОГЭ</h4>
+            <p>Во второй части я сравнивала генерации задания по математике в формате ОГЭ на установление соответствия между графиками функций и формулами. Здесь важными критериями были точность соблюдения структуры, полнота спецификации и методическая пригодность результата для дальнейшего использования в учебных материалах.</p>
+            <p>Qwen хорошо воспроизводит общую структуру задания и даже добавляет примечание для составителя с описанием графиков, поэтому его вариант удобен как рабочий шаблон для конструктора или верстки. Perplexity, в свою очередь, точнее выдерживает исходную спецификацию, дает более разнообразный набор функций и предлагает более насыщенные пояснения, поэтому воспринимается как более завершенный продукт для ученика и преподавателя.</p>
+            <div class="quote">Вывод: Qwen полезнее как черновая заготовка для дальнейшей разработки, а Perplexity ближе к готовому экзаменационному материалу.</div>
+            <div class="links">
+              <a href="https://chat.qwen.ai/s/8cce077e-ce30-47c5-b8e5-42ba9954362c?fev=0.2.56" target="_blank" rel="noopener noreferrer">Открыть ответ Qwen</a>
+              <a href="https://www.perplexity.ai/search/c6f0ae46-a66d-4f7f-9d45-02f2ef3e9a26" target="_blank" rel="noopener noreferrer">Открыть ответ Perplexity</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="task2">
+      <div class="container">
+        <div class="section-head">
+          <h2>Задание 2</h2>
+          <p>Во втором задании я работала уже не с анализом текстовых генераций, а с созданием цифрового продукта. Результатом стало веб-приложение Language Trainer, спроектированное как тренажер для отработки и запоминания лексики иностранного языка в интерактивном формате.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card text-block">
+            <h3>Language Trainer</h3>
+            <p>Приложение рассчитано на учеников и преподавателей иностранных языков. В основе решения лежит разделение ролей: преподаватель создает наборы слов, а ученик проходит тренировки по карточкам через браузерный интерфейс.</p>
+            <p>Сильной стороной разработки стала простота использования: приложение не требует установки, дает доступ через браузер и позволяет учителю управлять контентом. Среди ограничений можно выделить отсутствие мобильного приложения, ограничения no-code платформы и упрощенную схему входа для ученика.</p>
+            <div class="quote">Вывод: это задание показывает переход от аналитической работы с ИИ-ответами к проектированию и сборке собственного цифрового решения.</div>
+            <div class="links">
+              <a href="https://excellent-fluent-path-pro.base44.app/" target="_blank" rel="noopener noreferrer">Открыть Language Trainer</a>
+              <a href="https://base44.com" target="_blank" rel="noopener noreferrer">Открыть Base44</a>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Параметры разработки</h3>
+            <div class="checklist">
+              <div class="checkitem"><span>01</span><div><b>Назначение:</b> тренажер лексики иностранного языка для интерактивной практики.</div></div>
+              <div class="checkitem"><span>02</span><div><b>Аудитория:</b> школьники, студенты, преподаватели курсов и репетиторы.</div></div>
+              <div class="checkitem"><span>03</span><div><b>Инструмент:</b> Base44 как no-code платформа для веб-приложения.</div></div>
+              <div class="checkitem"><span>04</span><div><b>Преимущества:</b> роли учитель и ученик, браузерный доступ, управление контентом.</div></div>
+              <div class="checkitem"><span>05</span><div><b>Ограничения:</b> нет мобильного приложения и полноценной авторизации ученика.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="container">
+        <div class="card">
+          <h2>Что показывает эта работа</h2>
+          <p class="muted">Эта работа отражает мой подход к образовательным и цифровым задачам: я умею анализировать качество ИИ-генераций, выявлять различия в структуре и содержании ответов, а также переводить идеи в рабочие цифровые решения. Для меня важно не только получить результат, но и понять, насколько он соответствует задаче, насколько пригоден для практики и как его можно встроить в образовательный контекст.</p>
+          <div class="pill-row">
+            <span class="pill">анализ качества ИИ-ответов</span>
+            <span class="pill">методическая экспертиза</span>
+            <span class="pill">проектирование no-code решения</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Сайт-портфолио учебных заданий. Подготовлено для публикации на GitHub Pages.</div>
+  </footer>
+</body>
+</html>
